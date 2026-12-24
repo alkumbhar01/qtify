@@ -4,7 +4,7 @@ import useAutocomplete from "@mui/material/useAutocomplete";
 import { styled } from "@mui/system";
 import { truncate } from "../helpers/Helpers";
 import { useNavigate } from "react-router-dom";
-import searchIcon from "../../Assets/search-icon.png";
+import searchIcon from "../../Assets/search-icon.svg";
 
 const Listbox = styled("ul")(({ theme }) => ({
   width: "100%",
