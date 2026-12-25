@@ -2,7 +2,6 @@ import { Navigation, Pagination, Scrollbar, A11y } from 'swiper/modules';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 
 // Import Swiper styles
@@ -12,7 +11,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
 import "swiper/css/grid";
 
-import React, { useEffect } from "react";
+import React from "react";
 import Box from '@mui/material/Box';
 
 import { Typography } from '@mui/material';

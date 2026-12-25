@@ -11,7 +11,6 @@ function Home() {
   const [topAlbums, setTopAlbums] = useState([]);
   const [newAlbums, setNewAlbum] = useState([]);
   const [songsData, setSongsData] = useState({});
-  const [songsDataByGenres, setSongsDataByGenres] = useState({});
   const [genres, setGenres] = useState([]);
 
 
@@ -84,9 +83,38 @@ function Home() {
     fetchGenres();
   },[]);
 
-  useEffect(()=>{
-    fetchSongs();
-  },[genres]);
+  useEffect(() => {
+
+    const fetchSongs = async () => {
+        try {
+            const response = await axios.get(
+                'https://qtify-backend.labs.crio.do/songs'
+            );
+
+            const allSongs = response.data;
+            const filteredSongs = {};
+
+            genres.forEach((genre) => {
+                filteredSongs[genre.key] = allSongs.filter(
+                    (song) => song.genre.key === genre.key
+                );
+            });
+
+            setSongsData({
+                all: allSongs,
+                ...filteredSongs
+            });
+
+        } catch (error) {
+            console.log("Error", error);
+        }
+    };
+
+    if (genres.length > 0) {
+        fetchSongs();
+    }
+
+}, [genres]);
 
   return (
     <div className={styles.home}>
