@@ -28,5 +28,18 @@
 }
 
 .showAll {
+    all: unset;
+    font-family: "Roboto", "Helvetica", "Arial", sans-serif !important;
     cursor: pointer;
+    background-color: #121212;
+    color: #34C94B;
+    font-style: SemiBold;
+    leading-trim: NONE;
+    line-height: 100%;
+    letter-spacing: 0.25px;
+    text-align: center;
+    vertical-align: middle;
+    opacity: 1;
+    border-width: 1px;
+    border-radius: 12px;
 }
