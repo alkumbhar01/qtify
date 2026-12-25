@@ -1,0 +1,49 @@
+.cardContainer {
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+    flex-direction: column;
+    margin: 0.6rem;
+    background-color: #121212 !important;
+}
+
+.imageContainer {
+    width: 100%;
+    background-color: #FFFFFF;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.titleSection {
+    padding: 2px !important;
+    color: #fff;
+    text-align: left !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 14px;
+    leading-trim: NONE;
+    line-height: 100%;
+    letter-spacing: 0.5px;
+}
+
+.followSection {
+    color: #fff;
+    width: 55%;
+    background-color: #121212;
+    border-radius: 10px;
+    /* margin: 0.5rem 0 0.2rem 1rem; */
+    text-align: center;
+    font-size: small !important;
+    margin: 0.5rem !important;
+    margin-left: 0.5rem !important;
+    padding: 0.25rem 0.2rem;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 10px;
+    leading-trim: NONE;
+    line-height: 100%;
+    letter-spacing: 0.5px;
+}
