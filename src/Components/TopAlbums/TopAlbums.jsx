@@ -15,16 +15,16 @@ import { Typography } from '@mui/material';
 
 import style from './TopAlbums.module.css';
 
-const TopAlbums = ({ albums, showAll, showAllhandler }) => {
+const TopAlbums = ({ albums, showTopAll, showTopAllhandler }) => {
   return (
     <>
     <div className={style.handlerContainer}>
       <Typography>
         Top Albums
       </Typography>
-      <button className={style.showAll} onClick={showAllhandler}>{showAll ? 'Collapse': 'Show all'}</button>
+      <button className={style.showAll} onClick={showTopAllhandler}>{showTopAll ? 'Collapse': 'Show all'}</button>
     </div>
-    {!showAll ? <Swiper
+    {!showTopAll ? <Swiper
       // install Swiper modules
       modules={[Navigation, Pagination, Scrollbar, A11y]}
       spaceBetween={7}

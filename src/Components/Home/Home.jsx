@@ -1,13 +1,16 @@
 import Hero from '../Hero/Hero'
 import styles from './Home.module.css'
 import TopAlbums from '../TopAlbums/TopAlbums'
+import NewAlbums from '../NewAlbums/NewAlbums'
 import { useEffect, useState } from 'react';
 import axios from "axios";
 
 function Home() {
 
   const [albums, setAlbums] = useState([]);
-  const [showAll, setShowAll] = useState(false);
+  const [showTopAll, setShowTopAll] = useState(false);
+  const [showNewAll, setShowNewAll] = useState(false);
+
 
   const fetchAlbums = async ()=>{
     try{
@@ -19,8 +22,13 @@ function Home() {
 
   }
 
-  const showAllhandler = ()=>{
-    setShowAll(!showAll);
+  const showTopAllhandler = ()=>{
+    setShowTopAll(!showTopAll);
+  }
+
+  const showNewAllhandler = ()=>{
+    console.log("Akshay showNewAllhandler called : ",showNewAll);
+    setShowNewAll(!showNewAll);
   }
 
   useEffect(()=>{
@@ -30,7 +38,8 @@ function Home() {
   return (
     <div className={styles.home}>
       <Hero />
-      <TopAlbums albums={albums} showAll={showAll} showAllhandler={showAllhandler}/>
+      <TopAlbums albums={albums} showTopAll={showTopAll} showTopAllhandler={showTopAllhandler}/>
+      <NewAlbums albums={albums} showNewAll={showNewAll} showNewAllhandler={showNewAllhandler} />
     </div>
   );
 }
