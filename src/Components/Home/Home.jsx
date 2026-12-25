@@ -7,15 +7,26 @@ import axios from "axios";
 
 function Home() {
 
-  const [albums, setAlbums] = useState([]);
+  const [topAlbums, setTopAlbums] = useState([]);
+  const [newAlbums, setNewAlbum] = useState([]);
+
   const [showTopAll, setShowTopAll] = useState(false);
   const [showNewAll, setShowNewAll] = useState(false);
 
+  const fetchNewAlbums = async ()=>{
+    try{
+    const response = await axios.get('https://qtify-backend.labs.crio.do/albums/new');
+    setNewAlbum(response.data);
+    } catch (error){
+     console.log("Error",error); 
+    }
+
+  }
 
   const fetchAlbums = async ()=>{
     try{
     const response = await axios.get('https://qtify-backend.labs.crio.do/albums/top');
-    setAlbums(response.data);
+    setTopAlbums(response.data);
     } catch (error){
      console.log("Error",error); 
     }
@@ -33,13 +44,14 @@ function Home() {
 
   useEffect(()=>{
     fetchAlbums();
+    fetchNewAlbums();
   },[]);
 
   return (
     <div className={styles.home}>
       <Hero />
-      <TopAlbums albums={albums} showTopAll={showTopAll} showTopAllhandler={showTopAllhandler}/>
-      <NewAlbums albums={albums} showNewAll={showNewAll} showNewAllhandler={showNewAllhandler} />
+      <TopAlbums albums={topAlbums} showTopAll={showTopAll} showTopAllhandler={showTopAllhandler}/>
+      <NewAlbums albums={newAlbums} showNewAll={showNewAll} showNewAllhandler={showNewAllhandler} />
     </div>
   );
 }
