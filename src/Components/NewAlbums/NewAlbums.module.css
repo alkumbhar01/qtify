@@ -2,8 +2,9 @@
  display: flex;
  align-items: center;
  justify-content: space-between;
- color: #34C94B;  
+ color: #FFFFFF;  
  padding: 0 0.6rem; 
+  padding-top: 20px;
 }
 
 .feedbackButton {

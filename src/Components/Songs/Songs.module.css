@@ -1,0 +1,7 @@
+.handlerContainer {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ color: #FFFFFF;  
+ padding: 0 0.6rem; 
+}

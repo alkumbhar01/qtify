@@ -6,3 +6,8 @@
   align-items: center;
   justify-content: space-between;
 }
+
+.feedbackButton {
+    background-color: #121212;
+    color: #34C94B;
+}

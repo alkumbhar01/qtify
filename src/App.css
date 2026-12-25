@@ -33,11 +33,17 @@
 }
 
 .swiper-button-next {
-  color: #34C94B !important;
+  color: #FFFFFF !important;
+  background-color: #34C94B !important;
+  padding: 10px !important;
+  border-radius: 22px !important;
 }
 
 .swiper-button-prev {
-  color: #34C94B !important;
+  color: #FFFFFF !important;
+  background-color: #34C94B !important;
+  padding: 10px !important;
+  border-radius: 22px !important;
 }
 
 @keyframes App-logo-spin {

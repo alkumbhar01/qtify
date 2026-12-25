@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography';
 
 import style from './Card.module.css'
 
-export default function AlbumCard({ album }) {
+export default function AlbumCard({ album, isSongCard }) {
   return (
     <Card className={style.cardContainer}>
         <div className={style.imageContainer}>
@@ -14,9 +14,14 @@ export default function AlbumCard({ album }) {
                 image={album.image}
                 title="green iguana"
             />
-            <Typography className={style.followSection}>
+            { !isSongCard && <Typography className={style.followSection}>
                 {album.follows + " "}Follows
-            </Typography>
+              </Typography>
+            }
+            { isSongCard && <Typography className={style.followSection}>
+                {album.likes + " "}Likes
+              </Typography>
+            }
         </div>
       <CardContent className={style.titleSection}>
         <span>{album.title}</span>
