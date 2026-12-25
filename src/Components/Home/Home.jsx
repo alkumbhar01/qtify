@@ -27,10 +27,6 @@ function Home() {
     fetchAlbums();
   },[]);
 
-  useEffect(()=>{
-    setAlbums(albums);
-  },[showAll]);
-
   return (
     <div className={styles.home}>
       <Hero />
