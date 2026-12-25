@@ -37,29 +37,6 @@ function Home() {
 
   }
 
-  const fetchSongs = async ()=>{
-    try{
-    const response = await axios.get('https://qtify-backend.labs.crio.do/songs');
-    const allSongs = response.data;
-
-    const filteredSongs = {};
-
-    genres.forEach((genre) => {
-      filteredSongs[genre.key] = allSongs.filter(
-        (song) => song.genre.key === genre.key,
-      );
-    });
-
-    setSongsData({
-      all: allSongs,
-      ...filteredSongs,
-    });
-    } catch (error){
-     console.log("Error",error); 
-    }
-
-  }
-
   const fetchGenres = async ()=>{
     try{
     const response = await axios.get('https://qtify-backend.labs.crio.do/genres');
