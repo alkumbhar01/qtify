@@ -1,0 +1,41 @@
+.faqContainer {
+    margin: 2rem 10rem;
+    font-family: "Roboto", "Helvetica", "Arial", sans-serif !important;
+}
+
+.faqTitle {
+    text-align: center;
+    color: #FFFFFF;
+    margin: 0 2.5rem;
+}
+
+.accordionDetail {
+    background-color: #FFFFFF !important;
+    color: #121212 !important;
+    border: 1px solid #FFFFFF !important;
+    padding: 8px 16px !important;
+}
+
+.accordionQuestion {
+    display: flex !important;
+    background-color: #121212 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
+    align-items: center !important;
+}
+
+.accordianContainer {
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+.accordianContainer:first-of-type {
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+}
+
+.accordianContainer:last-of-type {
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+

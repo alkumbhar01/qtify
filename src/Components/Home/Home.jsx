@@ -2,6 +2,8 @@ import Hero from "../Hero/Hero";
 import styles from "./Home.module.css";
 import TopAlbums from "../TopAlbums/TopAlbums";
 import NewAlbums from "../NewAlbums/NewAlbums";
+import FAQ from "../FaqSection/FaqSection";
+import MusicPlayer from "../MusicPlayer/MusicPlayer";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Songs from "../Songs/Songs";
@@ -11,6 +13,7 @@ function Home() {
   const [newAlbums, setNewAlbum] = useState([]);
   const [songsData, setSongsData] = useState({});
   const [genres, setGenres] = useState([]);
+  const [faqs, setFaqs] = useState([]);
 
   const [showTopAll, setShowTopAll] = useState(false);
   const [showNewAll, setShowNewAll] = useState(false);
@@ -48,6 +51,18 @@ function Home() {
     }
   };
 
+  const fetchFaqs = async ()=>{
+    try {
+      const response = await axios.get(
+        "https://qtify-backend.labs.crio.do/faq",
+      );
+      console.log("Akshay response : ",response.data.data);
+      setFaqs(response.data.data);
+    } catch (error) {
+      console.log("Error", error);
+    }
+  }
+
   const showTopAllhandler = () => {
     setShowTopAll(!showTopAll);
   };
@@ -57,6 +72,7 @@ function Home() {
   };
 
   useEffect(() => {
+    fetchFaqs();
     fetchAlbums();
     fetchNewAlbums();
     fetchGenres();
@@ -111,6 +127,9 @@ function Home() {
         showNewAllhandler={showNewAllhandler}
         genres={genres}
       />
+      <FAQ faqs={faqs}>
+      </FAQ>
+      <MusicPlayer />
     </div>
   );
 }
